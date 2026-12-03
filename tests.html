@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tests</title>
+    <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-2.20.1.css">
+</head>
+<body class="test-page">
+    <div id="qunit"></div>
+    <div id="qunit-fixture">
+        <input type="text" id="display" value="">
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://code.jquery.com/qunit/qunit-2.20.1.js"></script>
+
+    <script>
+        QUnit.test('appendValue & clearDisplay', function(assert) {
+            appendValue('45');
+            assert.equal(document.getElementById('display').value, '45');
+            clearDisplay();
+            assert.equal(document.getElementById('display').value, '');
+        });
+
+        QUnit.test('delete last symbol', function(assert) {
+            appendValue('987');
+            deleteLast();
+            assert.equal(document.getElementById('display').value, '98');
+        });
+
+        QUnit.test('calculate', function(assert) {
+            document.getElementById('display').value = '12+8*2';
+            calculate();
+            assert.equal(document.getElementById('display').value, '28');
+        });
+
+        QUnit.test('error handling', function(assert) {
+            assert.equal(evaluateExpression('10/0'), 'Error');
+            assert.equal(evaluateExpression('5++2'), 'Error');
+        });
+    </script>
+</body>
+</html>
